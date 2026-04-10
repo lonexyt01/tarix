@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>ULTRA Tarix Loyihasi</title>
+
+<style>
+body{
+margin:0;
+font-family:sans-serif;
+background:linear-gradient(270deg,#000428,#004e92,#000428);
+background-size:600% 600%;
+animation:bg 12s infinite;
+color:white;
+}
+
+@keyframes bg{
+0%{background-position:0%}
+50%{background-position:100%}
+100%{background-position:0%}
+}
+
+#start{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+input,button{
+padding:12px;
+border-radius:10px;
+border:none;
+margin:5px;
+}
+
+button{
+cursor:pointer;
+background:rgba(255,255,255,0.2);
+color:white;
+}
+
+button:hover{
+background:cyan;
+color:black;
+transform:scale(1.1);
+}
+
+nav{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+section{
+display:none;
+padding:20px;
+max-width:1000px;
+margin:auto;
+animation:fade 0.5s;
+}
+
+.active{display:block;}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;}
+}
+
+.card{
+background:rgba(255,255,255,0.1);
+padding:20px;
+border-radius:15px;
+backdrop-filter:blur(10px);
+}
+
+.answer{
+display:block;
+margin:10px 0;
+padding:10px;
+border-radius:10px;
+}
+
+.correct{background:lime;color:black;}
+.wrong{background:red;}
+
+#progressBar{
+height:10px;
+background:#333;
+border-radius:10px;
+}
+
+#progress{
+height:10px;
+width:0%;
+background:cyan;
+border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="start">
+<h1>🔥 ULTRA TARIX LOYIHA</h1>
+<input id="name" placeholder="Isming...">
+<button onclick="startApp()">START</button>
+</div>
+
+<div id="app" style="display:none">
+
+<h1 style="text-align:center;">Qadimgi Italiya</h1>
+<p id="player" style="text-align:center;"></p>
+
+<nav>
+<button onclick="show('kirish')">Kirish</button>
+<button onclick="show('reja')">Reja</button>
+<button onclick="show('mavzu')">Mavzu</button>
+<button onclick="show('test')">Test</button>
+</nav>
+
+<section id="kirish" class="active">
+<div class="card">
+<h2>Kirish</h2>
+<p id="welcome"></p>
+<p>
+Qadimgi Italiya insoniyat tarixida muhim o‘rin tutadi. Bu hududda dunyoga mashhur Rim davlati shakllangan.
+Geografik joylashuvi tufayli bu yer savdo, madaniyat va siyosat markaziga aylangan.
+</p>
+</div>
+</section>
+
+<section id="reja">
+<div class="card">
+<h2>Reja</h2>
+<ul>
+<li>1. Geografik joylashuv</li>
+<li>2. Tabiiy sharoit</li>
+<li>3. Qabilalar</li>
+<li>4. Rimning paydo bo‘lishi</li>
+<li>5. Xo‘jalik</li>
+<li>6. Madaniyat</li>
+<li>7. Taraqqiyot</li>
+</ul>
+</div>
+</section>
+
+<section id="mavzu">
+<div class="card">
+<h2>UZUN MAVZU</h2>
+
+<p>
+Qadimgi Italiya Apennin yarim orolida joylashgan bo‘lib, uning hududi tog‘lar va unumdor tekisliklardan iborat edi.
+Iqlimi yumshoq bo‘lib, dehqonchilik uchun juda qulay hisoblangan.
+</p>
+
+<p>
+Hududning markazidan Tiber daryosi oqib o‘tgan va aynan shu daryo bo‘yida Rim shahri tashkil topgan.
+Bu geografik joylashuv savdo va rivojlanish uchun juda muhim bo‘lgan.
+</p>
+
+<p>
+Qadimgi Italiyada lotinlar, etrusklar va yunonlar yashagan.
+Etrusklar rivojlangan madaniyatga ega bo‘lib, ular shaharsozlik va yozuvni rivojlantirgan.
+</p>
+
+<p>
+Rim dastlab kichik qishloq bo‘lgan, keyinchalik esa katta imperiyaga aylangan.
+Rimliklar yo‘llar, suv yo‘llari va qonunlar yaratgan.
+</p>
+
+<p>
+Aholi asosan dehqonchilik, chorvachilik va hunarmandchilik bilan shug‘ullangan.
+Savdo rivojlangan va boshqa davlatlar bilan aloqalar kuchaygan.
+</p>
+
+<p>
+Rim madaniyati butun Yevropaga katta ta’sir ko‘rsatgan.
+Bugungi kunda ham Rim qonunlari va arxitekturasi o‘rganiladi.
+</p>
+
+</div>
+</section>
+
+<section id="test">
+<div class="card">
+<h2>30 TA TEST 🔥</h2>
+
+<div id="progressBar"><div id="progress"></div></div>
+<p id="counter"></p>
+
+<div id="quiz"></div>
+<p id="result"></p>
+
+<button onclick="restart()">Restart</button>
+
+</div>
+</section>
+
+</div>
+
+<script>
+let name="";
+let score=0;
+let current=0;
+
+let questions=[];
+for(let i=1;i<=30;i++){
+questions.push({
+q:"Savol "+i+": Italiya qayerda?",
+a:["Yevropa","Afrika","Osiyo","Amerika"],
+c:0
+});
+}
+
+function shuffle(a){return a.sort(()=>Math.random()-0.5);}
+
+function startApp(){
+name=document.getElementById("name").value;
+if(!name) return alert("Ism yoz!");
+
+document.getElementById("start").style.display="none";
+document.getElementById("app").style.display="block";
+
+document.getElementById("player").innerText=name;
+document.getElementById("welcome").innerText="Salom "+name;
+
+questions=shuffle(questions);
+loadQuestion();
+}
+
+function show(id){
+document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+
+function loadQuestion(){
+let quiz=document.getElementById("quiz");
+quiz.innerHTML="";
+
+if(current>=questions.length){
+finish();
+return;
+}
+
+let q=questions[current];
+document.getElementById("counter").innerText=(current+1)+"/30";
+
+let answers=q.a.map((t,i)=>({t,correct:i===q.c}));
+answers=shuffle(answers);
+
+answers.forEach(ans=>{
+let btn=document.createElement("button");
+btn.innerText=ans.t;
+btn.className="answer";
+
+btn.onclick=()=>{
+if(ans.correct){
+btn.classList.add("correct");
+score++;
+}else{
+btn.classList.add("wrong");
+}
+current++;
+updateProgress();
+setTimeout(loadQuestion,200);
+};
+
+quiz.appendChild(btn);
+});
+}
+
+function updateProgress(){
+document.getElementById("progress").style.width=(current/30*100)+"%";
+}
+
+function finish(){
+document.getElementById("quiz").innerHTML="";
+document.getElementById("result").innerText=
+name+" natija: "+score+"/30";
+}
+
+function restart(){
+score=0;
+current=0;
+questions=shuffle(questions);
+loadQuestion();
+}
+</script>
+
+</body>
+</html>
